@@ -24,6 +24,30 @@
           "value": "这个猜想研究内部对角线留数的第一项在全部指标和角度下的非零性。结合原文另外两条关于奇偶性和抵消的猜想，可确定内部对角线上的哪些候选极点实际出现。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is included as an index and gives the negative reciprocal of four times the sine for the normalized first contribution. The interval endpoints are excluded and the midpoint angle is included through the same finite Bell expression. Empty products and the zero column of the angular coefficient array are specified.",
+        "correspondence": {
+          "conclusion": "The first line of the residue formula is nonzero. Its real scalar prefactor is positive, so this is equivalent to nonvanishing of the normalized first contribution in the complex numbers.",
+          "correspondence": "The Lean target places both strict inequalities before the nonzero conclusion, uses natural numbers for the finite ranges, and carries trigonometric and rational values into the complex numbers. It preserves the signs, factors, factorials and subscript shifts in the normalized first sum.",
+          "definitions": "Definition One dot One supplies the polynomial, the residue theorem supplies the Bernoulli sequence, and the notation section supplies the ordinary Bell coefficients. The angular convolution and finite differences come from Equation One dot Fourteen. Remark Two dot Twelve supplies the equivalent finite formula for the Taylor coefficients.",
+          "hypotheses": "The residue theorem uses an interior diagonal point parametrized by the cosine of a real angle. The angle is strictly between zero and pi, and the conjecture extends the index range to every nonnegative integer.",
+          "reviewer": "site-review-o7kHiI81xN1wllsdwojlcdhNUJCzgDaAVcjOFtiCRCY",
+          "scope": "This is part three of the authors’ Open Problem One dot Six. The endpoint problem, the parity of the second contribution, the even-index cancellation of the full residue and the separate nonvanishing problem for the first fundamental solution are independently stated questions.",
+          "source_statement": "Page four of the first arXiv version explicitly conjectures that the first line of Equation One dot Thirteen is nonzero for every interior angle and every nonnegative integer index."
+        },
+        "dependencies": "The statement uses the fixed Mathlib import for finite sums and products, Bernoulli numbers, binomial coefficients, factorials, real trigonometry and complex arithmetic. Its coefficients are defined locally, using the displayed definitions and the convergent Taylor expansion near zero for their source correspondence.",
+        "domains": "The index and coefficient profiles are natural numbers, the angle is real, and the normalized residue sum is complex. Natural truncating subtraction is used only where the ranges make the intended difference nonnegative. The signed finite difference is taken after casting its arguments to the complex numbers.",
+        "evidence": {
+          "audit_sha256": "d2e1dfd0e7dc5f077e611bac5b6936db05f2c26b473d27b00a8b1640bbc30877",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6332c1fce7d41f3b0611fb0f15a5f5aeb967803ba21a2cc9b5049e5068d8646"
+        },
+        "nonvacuity": "The midpoint angle satisfies both strict inequalities and the nonnegative index zero is available. The paper computes the two terms separately at index zero before their cancellation. Sine is positive throughout the angle interval, so the normalizing divisions are defined.",
+        "preparer": "site-publication-1ebb692a3bdb9c38145d92b0d1f0e28792691515",
+        "reviewer": "site-review-o7kHiI81xN1wllsdwojlcdhNUJCzgDaAVcjOFtiCRCY",
+        "source_sha256": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86",
+        "target_digest": "8b3765181ecca41cba749297dc3fea020f85646d30a98513751d5f126f456e98"
+      },
       "source": {
         "authors": [
           "Bart Rosenzweig",
@@ -35,7 +59,7 @@
         "revision": "1ebb692a3bdb9c38145d92b0d1f0e28792691515",
         "sha256": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b3765181ecca41cba749297dc3fea020f85646d30a98513751d5f126f456e98"
     }
   }
