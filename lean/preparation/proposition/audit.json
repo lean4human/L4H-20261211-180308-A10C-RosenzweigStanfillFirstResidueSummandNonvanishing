@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero belongs to the natural indices, and the midpoint is an interior angle. Both spatial endpoints are excluded.",
+      "clause": "interior-index-and-angle",
+      "conclusion": "Each admissible angle and each natural index must yield a nonzero first contribution.",
+      "definitions": "The cosine of an angle in the open interval parametrizes the corresponding point on the interior diagonal.",
+      "dependencies": "The target uses the Lean natural and real types, the real pi constant and the finite sum defined in the same proposition.",
+      "hypotheses": "The two strict inequalities are both retained as logical antecedents and apply to the real angle.",
+      "nonvacuity": "The natural index zero and the real midpoint angle jointly satisfy the index and angle requirements.",
+      "quantifiers": "Every natural number and every real angle are quantified independently, exactly as in part three.",
+      "scope_and_credit": "Rosenzweig and Stanfill explicitly quantify the full interior range in part three on page four of their first preprint version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the sole outer index is one and the sole inner index is zero. The formula reduces to minus the first Taylor coefficient.",
+      "clause": "first-line-and-direction",
+      "conclusion": "The conclusion asserts strict nonzero value for the entire normalized first sum in the complex numbers, as requested.",
+      "definitions": "The first line uses the signed factorial, the polynomial with the shifted degree evaluated at the negative index, and the weighted angular coefficient.",
+      "dependencies": "Division by the nonzero prefactor preserves nonvanishing. The range endpoints also make both natural index subtractions exact.",
+      "hypotheses": "The positive exponential prefactor divided by pi can be removed at each admissible index and angle.",
+      "nonvacuity": "At index zero the source gives the normalized first contribution as minus one over four times the positive sine of the angle.",
+      "quantifiers": "The outer index runs from one through the successor of the chosen natural index. The inner index runs from zero to half the outer index rounded down.",
+      "scope_and_credit": "Equation One dot Thirteen supplies the first summand and part three asks for its nonvanishing. Both are from Rosenzweig and Stanfill.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first entry is positive one half. The local sequence value at index zero is outside every Bell product.",
+      "clause": "bernoulli-sequence",
+      "conclusion": "Each profile sees the sequence for the second fundamental solution at the required positive index.",
+      "definitions": "The Mathlib Bernoulli number uses the negative first-number convention. The sequence negates each Bernoulli value and divides by its index.",
+      "dependencies": "Rational Bernoulli numbers and natural indices are cast into the complex numbers before the sequence is evaluated.",
+      "hypotheses": "The index supplied by a profile position is its zero-based position plus one, so the denominator is nonzero.",
+      "nonvacuity": "The first positive index occurs as the only profile position in the polynomial of degree zero and is available in higher degrees.",
+      "quantifiers": "All Bernoulli sequence entries consumed by the polynomial are indexed by positive integers.",
+      "scope_and_credit": "Theorem One dot Five on page four specifies this sequence. Theorem One dot Two fixes the sign convention in the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree and Bell index zero the all-zero profile supplies one. Empty collections of matching profiles contribute zero.",
+      "clause": "ordinary-bell-polynomial",
+      "conclusion": "The filtered finite type gives exactly the profiles in the paper and the polynomial is evaluated with the same alternating weights.",
+      "definitions": "The ordinary Bell coefficient multiplies the multinomial factor by the product of sequence values to the profile powers. The polynomial then applies the signed factorial coefficient and the argument power.",
+      "dependencies": "The one-based mathematical positions are implemented by adding one to the zero-based Fin index. All factorial products in the denominators are nonzero.",
+      "hypotheses": "The bounds on the Bell indices are enforced by the polynomial range. Each profile entry is bounded by the sum of its entries.",
+      "nonvacuity": "For any positive degree the first Bell index has a profile with a single unit at the position for that degree, so the indexing allows actual terms.",
+      "quantifiers": "The polynomial sums over zero through its degree. Each Bell profile ranges over all admissible nonnegative entries with the prescribed total and weighted total.",
+      "scope_and_credit": "Definition One dot One and Equations One dot Twenty and One dot Twenty-One give the polynomial and the two Bell profile constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At inner index zero the product is empty and the factorial equals one, giving a weight of one.",
+      "clause": "pochhammer-weight",
+      "conclusion": "The local weight equals the square of the rising factorial starting at one half divided by the squared factorial of its length.",
+      "definitions": "The product runs over the inner index count of consecutive increments starting with one half. The weight divides its square by the square of the index factorial.",
+      "dependencies": "The natural finite range implements the inclusive upper product index one below the length and sets the empty product convention.",
+      "hypotheses": "Each natural index factorial is a positive integer and becomes a nonzero complex denominator.",
+      "nonvacuity": "The inner range at each outer index includes zero, where the weight evaluates to one.",
+      "quantifiers": "The weight is used for each natural inner index in the first line of the residue formula.",
+      "scope_and_credit": "The authors use the rising Pochhammer symbol in Equation One dot Thirteen and explain their notation below the formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero column only the summation index zero survives, so the b coefficient equals the identically indexed Taylor coefficient.",
+      "clause": "angular-convolution-and-delta",
+      "conclusion": "The convolution multiplies the corresponding d and Taylor coefficients, and the zero column of d is the Kronecker delta.",
+      "definitions": "The first index of the d coefficient is shifted by the second index of b. The Taylor coefficient is indexed by the difference between the first index and twice the summation index.",
+      "dependencies": "The definition uses the locally defined finite differences and Taylor coefficients and only calls the positive column in its specified range.",
+      "hypotheses": "The rounded upper bound keeps the Taylor index nonnegative, and the shift puts the first index of d at least as large as its second.",
+      "nonvacuity": "At first index zero the range still includes the term with summation index zero. At second index zero its d factor equals one.",
+      "quantifiers": "The angular convolution sums over every natural auxiliary index from zero through half the first index rounded down.",
+      "scope_and_credit": "Equation One dot Fourteen defines both the convolution and the Kronecker delta branch for this family of angular coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal positive indices the outer sum contains one term. The inner signed difference is formed in the complex numbers so that every negative difference is retained.",
+      "clause": "angular-finite-difference",
+      "conclusion": "The positive column computes the finite difference expression of the paper with exactly its indicated bounds and denominators.",
+      "definitions": "The formula includes the two binomial coefficients, both alternating signs, the even power of the signed difference and the first-index factorial prefactor.",
+      "dependencies": "The finite ranges use natural numbers, but the difference of the outer and inner running indices is cast before subtraction. This preserves the integer difference inside the even power.",
+      "hypotheses": "The angle hypotheses give positive sine, and the lower range bound guarantees that the differences in the binomial arguments and exponent are nonnegative.",
+      "nonvacuity": "The convolution includes the equal-index case from its zero summation index, so the positive column is actually evaluated.",
+      "quantifiers": "For positive second index and first index at least as large, the outer auxiliary sum ranges between them inclusively. The inner sum runs through twice the outer auxiliary index.",
+      "scope_and_credit": "Theorem One dot Five gives this expression in Equation One dot Fourteen, and Lemma Two dot Ten supplies the underlying coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the formula gives one over twice the sine. At the midpoint it also applies and agrees with the Taylor coefficients of the reciprocal of one plus the negative exponential.",
+      "clause": "angular-taylor-coefficients",
+      "conclusion": "The finite coefficient formula carries the same alternating sign and factorials, with sixteen and the squared sine supplying the powers in each denominator.",
+      "definitions": "The positive-degree coefficients of the expression under the square root give the r sequence. Factoring its constant term and expanding the inverse square root gives the finite ordinary Bell expression for the c sequence.",
+      "dependencies": "The finite expression follows by inserting the ordinary Bell expansion of each power into the inverse square root series near zero. Cosine is evaluated at twice the real angle and then cast into the complex numbers.",
+      "hypotheses": "The constant term under the square root is four times the square of the sine. Sine is strictly positive at every admissible angle, so this factor and all sine denominators are nonzero.",
+      "nonvacuity": "The midpoint lies in the allowed interval, where sine is one and the constant and first Taylor coefficients are one half and one quarter.",
+      "quantifiers": "The Taylor index ranges over the natural numbers, and the Bell input positions are positive integers. The real angle ranges over the full open interval.",
+      "scope_and_credit": "Rosenzweig and Stanfill give the generating function in Lemma Two dot Eleven and the finite representation in Remark Two dot Twelve.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6332c1fce7d41f3b0611fb0f15a5f5aeb967803ba21a2cc9b5049e5068d8646",
+  "repository": "lean4human/L4H-20261211-180308-A10C-RosenzweigStanfillFirstResidueSummandNonvanishing",
+  "reviewer_operation": "site-review-o7kHiI81xN1wllsdwojlcdhNUJCzgDaAVcjOFtiCRCY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version identifies the first line of Equation One dot Thirteen as the entire subject of part three of Open Problem One dot Six. The audit covers the index and angle, the direction of nonvanishing, the common factor, both sum ranges, the Bernoulli and Pochhammer inputs, and every angular coefficient. The alternative finite Taylor formula preserves the full interior range. The zero index is included, as confirmed by the paper’s separate computation of the two contributions in Equation Two dot Sixty-One.",
+  "source_digest": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86",
+  "target_id": "proposition"
+}
