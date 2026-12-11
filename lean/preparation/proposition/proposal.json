@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$, prove that the first summand in the residue formula for the interior diagonal $x=y=\\cos\\alpha$ of the fundamental solution $K_2$ for the second logarithmic Laplacian is nonzero.",
+      "id": "interior-index-and-angle",
+      "lean_fragment": "∀ (m : ℕ) (α : ℝ), 0 < α → α < Real.pi → firstSummand m α ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After removing the common nonzero factor $2e^{\\gamma_E m}/\\pi$, where $\\gamma_E$ is the Euler–Mascheroni constant, this asks for\n$$\nF_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\,\\ell!\\,p_{m+1-\\ell,S_2}(-m)\n\\sum_{k=0}^{\\lfloor\\ell/2\\rfloor}\n\\frac{(1/2)_k^2}{(k!)^2}\\,b_{\\ell-2k,k}(\\alpha)\\ne 0.\n$$",
+      "id": "first-line-and-direction",
+      "lean_fragment": "  let firstSummand (m : ℕ) (α : ℝ) : ℂ :=\n    Finset.sum (Finset.Icc 1 (m + 1)) fun ell =>\n      (-1 : ℂ)^ell * (Nat.factorial ell : ℂ) * p (m + 1 - ell) (-(m : ℂ)) *\n        Finset.sum (Finset.range (ell / 2 + 1)) (fun k =>\n          weight k * b α (ell - 2 * k) k)\n  ∀ (m : ℕ) (α : ℝ), 0 < α → α < Real.pi → firstSummand m α ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_j$ be the Bernoulli numbers with $B_1=-1/2$. Set $s_j^{(2)}=-B_j/j$ for $j\\ge 1$",
+      "id": "bernoulli-sequence",
+      "lean_fragment": "  let s2 (j : ℕ) : ℂ := -(bernoulli j : ℂ) / (j : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le k\\le n$, the partial ordinary Bell polynomial and the polynomial built from the sequence $S_2$ are defined by\n\n$$\n\\widehat B_{n,k}(z_1,\\ldots,z_{n-k+1})=\n\\sum_{\\substack{u_i\\ge 0\\\\ \\sum_{i=1}^{n-k+1}u_i=k\\\\ \\sum_{i=1}^{n-k+1}i u_i=n}}\n\\frac{k!}{\\prod_{i=1}^{n-k+1}u_i!}\n\\prod_{i=1}^{n-k+1}z_i^{u_i},\n\\qquad\np_{n,S_2}(t)=\\sum_{k=0}^n\\frac{(-1)^k}{k!}\n\\widehat B_{n,k}(s_1^{(2)},\\ldots,s_{n-k+1}^{(2)})\\,t^k.\n$$\n\nThe indices $u_i$ are nonnegative integers. In particular $p_{0,S_2}(t)=1$.",
+      "id": "ordinary-bell-polynomial",
+      "lean_fragment": "  let bell (n k : ℕ) (s : ℕ → ℂ) : ℂ :=\n    let profiles :=\n      (Finset.univ : Finset (Fin (n - k + 1) → Fin (k + 1))).filter fun profile =>\n        Finset.sum Finset.univ (fun i => (profile i).val) = k ∧\n          Finset.sum Finset.univ (fun i => (i.val + 1) * (profile i).val) = n\n    Finset.sum profiles fun profile =>\n      ((Nat.factorial k : ℂ) /\n        Finset.prod Finset.univ (fun i => (Nat.factorial (profile i).val : ℂ))) *\n      Finset.prod Finset.univ (fun i => s (i.val + 1) ^ (profile i).val)\n  let s2 (j : ℕ) : ℂ := -(bernoulli j : ℂ) / (j : ℂ)\n  let p (n : ℕ) (t : ℂ) : ℂ :=\n    Finset.sum (Finset.range (n + 1)) fun k =>\n      (-1 : ℂ)^k / (Nat.factorial k : ℂ) * bell n k s2 * t^k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $(a)_k=\\prod_{q=0}^{k-1}(a+q)$, with empty product $1$.",
+      "id": "pochhammer-weight",
+      "lean_fragment": "  let weight (k : ℕ) : ℂ :=\n    (Finset.prod (Finset.range k) (fun q => (1 / 2 : ℂ) + (q : ℂ)))^2 /\n      (Nat.factorial k : ℂ)^2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_{i,k}(\\alpha)=\\sum_{j=0}^{\\lfloor i/2\\rfloor}d_{k+j,k}(\\alpha)c_{i-2j}(\\alpha),\n\\qquad d_{j,0}(\\alpha)=\\delta_{j,0}.",
+      "id": "angular-convolution-and-delta",
+      "lean_fragment": "  let d (α : ℝ) (j k : ℕ) : ℂ :=\n    if k = 0 then\n      if j = 0 then 1 else 0\n    else\n      (1 / (Nat.factorial (2 * j) : ℂ)) *\n        Finset.sum (Finset.Icc k j) (fun ell =>\n          ((Nat.choose (ell - 1) (k - 1) : ℂ) * (-1 : ℂ)^(ell - k) /\n            ((4 : ℂ)^ell * (Real.sin α : ℂ)^(2 * ell))) *\n          Finset.sum (Finset.range (2 * ell + 1)) (fun v =>\n            (-1 : ℂ)^v * (Nat.choose (2 * ell) v : ℂ) * ((ell : ℂ) - (v : ℂ))^(2 * j)))\n  let b (α : ℝ) (i k : ℕ) : ℂ :=\n    Finset.sum (Finset.range (i / 2 + 1)) fun j =>\n      d α (k + j) k * c α (i - 2 * j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{j,k}(\\alpha)=\\frac{1}{(2j)!}\n\\sum_{h=k}^j \\binom{h-1}{k-1}\n\\frac{(-1)^{h-k}}{4^h\\sin^{2h}\\alpha}\n\\sum_{v=0}^{2h}(-1)^v\\binom{2h}{v}(h-v)^{2j}.",
+      "id": "angular-finite-difference",
+      "lean_fragment": "      (1 / (Nat.factorial (2 * j) : ℂ)) *\n        Finset.sum (Finset.Icc k j) (fun ell =>\n          ((Nat.choose (ell - 1) (k - 1) : ℂ) * (-1 : ℂ)^(ell - k) /\n            ((4 : ℂ)^ell * (Real.sin α : ℂ)^(2 * ell))) *\n          Finset.sum (Finset.range (2 * ell + 1)) (fun v =>\n            (-1 : ℂ)^v * (Nat.choose (2 * ell) v : ℂ) * ((ell : ℂ) - (v : ℂ))^(2 * j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the following finite Bell polynomial expression for $c_j$, given in Remark 2.12 of the paper for $j\\ge 0$ and all $0<\\alpha<\\pi$, including $\\alpha=\\pi/2$. Here $r_i$ is used for $i\\ge 1$.\n\n$$\nr_i(\\alpha)=(-1)^i\\frac{2^i-2\\cos(2\\alpha)}{i!},\n\\qquad\nc_j(\\alpha)=\\frac{1}{2\\sin\\alpha}\n\\sum_{k=0}^j\\frac{(-1)^k(2k)!}{16^k(k!)^2\\sin^{2k}\\alpha}\n\\widehat B_{j,k}(r_1(\\alpha),\\ldots,r_{j-k+1}(\\alpha)).\n$$",
+      "id": "angular-taylor-coefficients",
+      "lean_fragment": "  let r (α : ℝ) (j : ℕ) : ℂ :=\n    (-1 : ℂ)^j * ((2 : ℂ)^j - 2 * (Real.cos (2 * α) : ℂ)) / (Nat.factorial j : ℂ)\n  let c (α : ℝ) (j : ℕ) : ℂ :=\n    (1 / (2 * (Real.sin α : ℂ))) *\n      Finset.sum (Finset.range (j + 1)) (fun k =>\n        ((-1 : ℂ)^k * (Nat.factorial (2 * k) : ℂ) /\n          ((16 : ℂ)^k * (Nat.factorial k : ℂ)^2 * (Real.sin α : ℂ)^(2 * k))) *\n        bell j k (r α))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ebb692a3bdb9c38145d92b0d1f0e28792691515",
+  "reading": {
+    "en": {
+      "contribution": "The target states that the first contribution remains nonzero after division by its common nonzero factor. It spells out the finite sums, uses the alternate ordinary Bell polynomial formula for the angle coefficients, and includes the zero index and the midpoint angle.",
+      "credit": "Bart Rosenzweig and Jonathan Stanfill proposed the conjecture as part three of Open Problem One dot Six in their June 2026 preprint. The same authors gave the residue and coefficient formulas and computed the zero-index case.",
+      "motivation": "The first contribution to the interior diagonal residue is conjectured to be nonzero at every nonnegative index and every angle strictly between zero and pi. Together with the companion parity and cancellation assertions, this contributes to determining which candidate poles actually occur.",
+      "statement": "For every nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$, prove that the first summand in the residue formula for the interior diagonal $x=y=\\cos\\alpha$ of the fundamental solution $K_2$ for the second logarithmic Laplacian is nonzero. After removing the common nonzero factor $2e^{\\gamma_E m}/\\pi$, where $\\gamma_E$ is the Euler–Mascheroni constant, this asks for\n$$\nF_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\,\\ell!\\,p_{m+1-\\ell,S_2}(-m)\n\\sum_{k=0}^{\\lfloor\\ell/2\\rfloor}\n\\frac{(1/2)_k^2}{(k!)^2}\\,b_{\\ell-2k,k}(\\alpha)\\ne 0.\n$$",
+      "title": "Nonvanishing of the first interior residue summand"
+    },
+    "zh": {
+      "contribution": "目标约去非零公因子后断言第一项非零。目标展开有限和，以普通偏贝尔多项式的等价公式定义角度系数，并保留零指标和直角。",
+      "credit": "巴特·罗森茨韦格与乔纳森·斯坦菲尔于二〇二六年六月在预印本第一版的开放问题一点六第三问提出此猜想。同一论文给出了留数与角度系数公式，并计算了零指标情形。",
+      "motivation": "原作者猜测内部对角线留数的第一项对每个非负整数指标和每个严格介于零与圆周率之间的实角均非零。结合相邻子问的奇偶性和抵消结论，可以确定哪些候选极点实际出现。",
+      "statement": "证明对每个非负整数 $m$ 和每个实角 $0<\\alpha<\\pi$，第二种对数拉普拉斯算子的基本解 $K_2$ 在内部对角线 $x=y=\\cos\\alpha$ 上的留数公式中，第一项非零。记 $\\gamma_E$ 为欧拉–马歇罗尼常数。约去非零公因子 $2e^{\\gamma_E m}/\\pi$ 后，所求为\n$$\nF_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\,\\ell!\\,p_{m+1-\\ell,S_2}(-m)\n\\sum_{k=0}^{\\lfloor\\ell/2\\rfloor}\n\\frac{(1/2)_k^2}{(k!)^2}\\,b_{\\ell-2k,k}(\\alpha)\\ne 0.\n$$",
+      "title": "内部对角线留数第一项的非零性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-180308-A10C-RosenzweigStanfillFirstResidueSummandNonvanishing",
+  "review_scope": {
+    "boundary_cases": "Zero is included as an index and gives the negative reciprocal of four times the sine for the normalized first contribution. The interval endpoints are excluded and the midpoint angle is included through the same finite Bell expression. Empty products and the zero column of the angular coefficient array are specified.",
+    "correspondence": {
+      "conclusion": "The first line of the residue formula is nonzero. Its real scalar prefactor is positive, so this is equivalent to nonvanishing of the normalized first contribution in the complex numbers.",
+      "correspondence": "The Lean target places both strict inequalities before the nonzero conclusion, uses natural numbers for the finite ranges, and carries trigonometric and rational values into the complex numbers. It preserves the signs, factors, factorials and subscript shifts in the normalized first sum.",
+      "definitions": "Definition One dot One supplies the polynomial, the residue theorem supplies the Bernoulli sequence, and the notation section supplies the ordinary Bell coefficients. The angular convolution and finite differences come from Equation One dot Fourteen. Remark Two dot Twelve supplies the equivalent finite formula for the Taylor coefficients.",
+      "hypotheses": "The residue theorem uses an interior diagonal point parametrized by the cosine of a real angle. The angle is strictly between zero and pi, and the conjecture extends the index range to every nonnegative integer.",
+      "reviewer": "site-review-o7kHiI81xN1wllsdwojlcdhNUJCzgDaAVcjOFtiCRCY",
+      "scope": "This is part three of the authors’ Open Problem One dot Six. The endpoint problem, the parity of the second contribution, the even-index cancellation of the full residue and the separate nonvanishing problem for the first fundamental solution are independently stated questions.",
+      "source_statement": "Page four of the first arXiv version explicitly conjectures that the first line of Equation One dot Thirteen is nonzero for every interior angle and every nonnegative integer index."
+    },
+    "dependencies": "The statement uses the fixed Mathlib import for finite sums and products, Bernoulli numbers, binomial coefficients, factorials, real trigonometry and complex arithmetic. Its coefficients are defined locally, using the displayed definitions and the convergent Taylor expansion near zero for their source correspondence.",
+    "domains": "The index and coefficient profiles are natural numbers, the angle is real, and the normalized residue sum is complex. Natural truncating subtraction is used only where the ranges make the intended difference nonnegative. The signed finite difference is taken after casting its arguments to the complex numbers.",
+    "nonvacuity": "The midpoint angle satisfies both strict inequalities and the nonnegative index zero is available. The paper computes the two terms separately at index zero before their cancellation. Sine is positive throughout the angle interval, so the normalizing divisions are defined.",
+    "preparer": "site-publication-1ebb692a3bdb9c38145d92b0d1f0e28792691515",
+    "reviewer": "site-review-o7kHiI81xN1wllsdwojlcdhNUJCzgDaAVcjOFtiCRCY",
+    "source_sha256": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86",
+    "target_digest": "8b3765181ecca41cba749297dc3fea020f85646d30a98513751d5f126f456e98"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bart Rosenzweig",
+      "Jonathan Stanfill"
+    ],
+    "locator": "Page four, part three of Open Problem One dot Six. The first line is in Equation One dot Thirteen. The angle coefficients are in Equation One dot Fourteen and Remark Two dot Twelve.",
+    "path": "README.md",
+    "prior_credit": "Bart Rosenzweig and Jonathan Stanfill proposed this conjecture in their June 2026 preprint. The definitions and the finite Bell polynomial representation used in the target are from the same authors.",
+    "revision": "1ebb692a3bdb9c38145d92b0d1f0e28792691515",
+    "sha256": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86"
+  },
+  "source_digest": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86",
+  "sources": {
+    "README.md": {
+      "sha256": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let bell (n k : ℕ) (s : ℕ → ℂ) : ℂ :=\n    let profiles :=\n      (Finset.univ : Finset (Fin (n - k + 1) → Fin (k + 1))).filter fun profile =>\n        Finset.sum Finset.univ (fun i => (profile i).val) = k ∧\n          Finset.sum Finset.univ (fun i => (i.val + 1) * (profile i).val) = n\n    Finset.sum profiles fun profile =>\n      ((Nat.factorial k : ℂ) /\n        Finset.prod Finset.univ (fun i => (Nat.factorial (profile i).val : ℂ))) *\n      Finset.prod Finset.univ (fun i => s (i.val + 1) ^ (profile i).val)\n  let s2 (j : ℕ) : ℂ := -(bernoulli j : ℂ) / (j : ℂ)\n  let p (n : ℕ) (t : ℂ) : ℂ :=\n    Finset.sum (Finset.range (n + 1)) fun k =>\n      (-1 : ℂ)^k / (Nat.factorial k : ℂ) * bell n k s2 * t^k\n  let r (α : ℝ) (j : ℕ) : ℂ :=\n    (-1 : ℂ)^j * ((2 : ℂ)^j - 2 * (Real.cos (2 * α) : ℂ)) / (Nat.factorial j : ℂ)\n  let c (α : ℝ) (j : ℕ) : ℂ :=\n    (1 / (2 * (Real.sin α : ℂ))) *\n      Finset.sum (Finset.range (j + 1)) (fun k =>\n        ((-1 : ℂ)^k * (Nat.factorial (2 * k) : ℂ) /\n          ((16 : ℂ)^k * (Nat.factorial k : ℂ)^2 * (Real.sin α : ℂ)^(2 * k))) *\n        bell j k (r α))\n  let d (α : ℝ) (j k : ℕ) : ℂ :=\n    if k = 0 then\n      if j = 0 then 1 else 0\n    else\n      (1 / (Nat.factorial (2 * j) : ℂ)) *\n        Finset.sum (Finset.Icc k j) (fun ell =>\n          ((Nat.choose (ell - 1) (k - 1) : ℂ) * (-1 : ℂ)^(ell - k) /\n            ((4 : ℂ)^ell * (Real.sin α : ℂ)^(2 * ell))) *\n          Finset.sum (Finset.range (2 * ell + 1)) (fun v =>\n            (-1 : ℂ)^v * (Nat.choose (2 * ell) v : ℂ) * ((ell : ℂ) - (v : ℂ))^(2 * j)))\n  let b (α : ℝ) (i k : ℕ) : ℂ :=\n    Finset.sum (Finset.range (i / 2 + 1)) fun j =>\n      d α (k + j) k * c α (i - 2 * j)\n  let weight (k : ℕ) : ℂ :=\n    (Finset.prod (Finset.range k) (fun q => (1 / 2 : ℂ) + (q : ℂ)))^2 /\n      (Nat.factorial k : ℂ)^2\n  let firstSummand (m : ℕ) (α : ℝ) : ℂ :=\n    Finset.sum (Finset.Icc 1 (m + 1)) fun ell =>\n      (-1 : ℂ)^ell * (Nat.factorial ell : ℂ) * p (m + 1 - ell) (-(m : ℂ)) *\n        Finset.sum (Finset.range (ell / 2 + 1)) (fun k =>\n          weight k * b α (ell - 2 * k) k)\n  ∀ (m : ℕ) (α : ℝ), 0 < α → α < Real.pi → firstSummand m α ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "8b3765181ecca41cba749297dc3fea020f85646d30a98513751d5f126f456e98"
+  },
+  "target_id": "proposition"
+}
