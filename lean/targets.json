@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-180308-A10C-RosenzweigStanfillFirstResidueSummandNonvanishing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$, prove that the first summand in the residue formula for the interior diagonal $x=y=\\cos\\alpha$ of the fundamental solution $K_2$ for the second logarithmic Laplacian is nonzero. After removing the common nonzero factor $2e^{\\gamma_E m}/\\pi$, where $\\gamma_E$ is the Euler–Mascheroni constant, this asks for\n$$\nF_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\,\\ell!\\,p_{m+1-\\ell,S_2}(-m)\n\\sum_{k=0}^{\\lfloor\\ell/2\\rfloor}\n\\frac{(1/2)_k^2}{(k!)^2}\\,b_{\\ell-2k,k}(\\alpha)\\ne 0.\n$$",
+          "title": "Nonvanishing of the first interior residue summand",
+          "value": "This conjecture isolates nonvanishing of the first contribution to the interior diagonal residue at every index and angle. Together with the companion parity and cancellation assertions, it would establish which candidate poles occur on the interior diagonal."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $m$ 和每个实角 $0<\\alpha<\\pi$，第二种对数拉普拉斯算子的基本解 $K_2$ 在内部对角线 $x=y=\\cos\\alpha$ 上的留数公式中，第一项非零。记 $\\gamma_E$ 为欧拉–马歇罗尼常数。约去非零公因子 $2e^{\\gamma_E m}/\\pi$ 后，所求为\n$$\nF_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\,\\ell!\\,p_{m+1-\\ell,S_2}(-m)\n\\sum_{k=0}^{\\lfloor\\ell/2\\rfloor}\n\\frac{(1/2)_k^2}{(k!)^2}\\,b_{\\ell-2k,k}(\\alpha)\\ne 0.\n$$",
+          "title": "内部对角线留数第一项的非零性",
+          "value": "这个猜想研究内部对角线留数的第一项在全部指标和角度下的非零性。结合原文另外两条关于奇偶性和抵消的猜想，可确定内部对角线上的哪些候选极点实际出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bart Rosenzweig",
+          "Jonathan Stanfill"
+        ],
+        "locator": "Page four, part three of Open Problem One dot Six. The first line is in Equation One dot Thirteen. The angle coefficients are in Equation One dot Fourteen and Remark Two dot Twelve.",
+        "path": "README.md",
+        "prior_credit": "Bart Rosenzweig and Jonathan Stanfill proposed this conjecture in their June 2026 preprint. The definitions and the finite Bell polynomial representation used in the target are from the same authors.",
+        "revision": "1ebb692a3bdb9c38145d92b0d1f0e28792691515",
+        "sha256": "9d65bdb931548068aa7695a17b57f2ebc2ac1105e34d8459aabb15cac7852d86"
+      },
+      "state": "preparing",
+      "target_digest": "8b3765181ecca41cba749297dc3fea020f85646d30a98513751d5f126f456e98"
+    }
+  }
 }
